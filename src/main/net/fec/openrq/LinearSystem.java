@@ -241,7 +241,7 @@ final class LinearSystem {
             for (int col = 0; col < Kprime + S; col++)
             {
                 if (row >= col) {
-                    GAMMA.set(row, col, OctetOps.alphaPower((row - col) % 256));
+                    GAMMA.set(row, col, OctetOps.alphaPower((row - col) % 255));
                 }
             }
         }
