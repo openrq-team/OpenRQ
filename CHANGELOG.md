@@ -1,3 +1,14 @@
+## Unreleased
+
+Fixed the GAMMA matrix used for the HDPC constraint rows to follow RFC 6330:
+exponents are now reduced mod 255 instead of mod 256 (#12).
+
+**Compatibility:** for source blocks with more than 225 source symbols
+(K' >= 236), repair symbols now differ from those produced by 3.3.2 and
+earlier. Encoder and decoder must run the same version: a decoder that mixes
+versions reports the block as decoded but returns wrong data for the
+recovered symbols. Smaller blocks are unaffected.
+
 ## 3.3.2
 
 Simplified the API for return types in Encoding/Decoding classes.
